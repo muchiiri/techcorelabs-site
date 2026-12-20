@@ -13,9 +13,10 @@ const srcSet = (tone: 'light' | 'dark', layer: string) =>
  * Position, scale and layer transforms are driven by the story timeline. The
  * initial transform matches the overview keyframe and the intro runs in CSS
  * (globals.css) until the engine takes over, so nothing jumps on hydrate.
- * Dark twins only get a `src` once the page is idle (`loadDark`).
+ * Dark twins are CSS backgrounds (globals.css), so they only download in the dark
+ * theme or once the page is idle (html.dark-ready).
  */
-export const Mark = memo(function Mark({ loadDark }: { loadDark: boolean }) {
+export const Mark = memo(function Mark() {
   return (
     <div
       data-mark
@@ -34,17 +35,7 @@ export const Mark = memo(function Mark({ loadDark }: { loadDark: boolean }) {
             fetchPriority="high"
             className="absolute inset-0 size-full"
           />
-          <img
-            data-dark
-            src={loadDark ? `/img/mark/dark-${layer}-1024.webp` : undefined}
-            srcSet={loadDark ? srcSet('dark', layer) : undefined}
-            sizes={SIZES}
-            width={1024}
-            height={1024}
-            alt=""
-            decoding="async"
-            className="absolute inset-0 size-full opacity-0"
-          />
+          <div data-dark className="absolute inset-0 opacity-0" />
         </div>
       ))}
     </div>

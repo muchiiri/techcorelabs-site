@@ -21,7 +21,7 @@ export function Scene({
       data-scene
       data-i={index}
       aria-labelledby={`h-${chapter.id}`}
-      className={cn('absolute inset-0 overflow-hidden', dark ? 'text-white' : 'text-tcl-navy')}
+      className={cn('absolute inset-0 overflow-hidden', dark ? 'text-white' : 'text-ui-ink')}
       style={{ background: bg }}
     >
       {children}
@@ -81,7 +81,7 @@ export function Copy({
         <p
           className={cn(
             'm-0 max-w-[460px] text-[17px] leading-normal mob:text-[15px]',
-            dark ? 'text-tcl-darkMuted' : 'text-tcl-muted',
+            dark ? 'text-tcl-darkMuted' : 'text-ui-muted',
             hideLeadOnMobile && 'mob:hidden',
           )}
         >
@@ -113,7 +113,7 @@ export function Card({
       data-a="card"
       aria-hidden={ariaHidden || undefined}
       className={cn(
-        'absolute left-12 top-[500px] z-10 w-[440px] rounded-card border border-tcl-line bg-white px-[22px] py-5 text-tcl-navy shadow-card',
+        'absolute left-12 top-[500px] z-10 w-[440px] rounded-card border border-ui-line bg-ui-surface px-[22px] py-5 text-ui-ink shadow-card',
         'mob:left-6 mob:top-[592px] mob:w-[342px] mob:px-[18px] mob:py-4',
       )}
     >
@@ -124,7 +124,7 @@ export function Card({
         {tag !== undefined && (
           <span
             data-a={tagHook}
-            className="whitespace-nowrap rounded-[10px] bg-[#E6E9F2] px-2 py-[3px] text-xs font-semibold text-tcl-navy"
+            className="whitespace-nowrap rounded-[10px] bg-ui-soft px-2 py-[3px] text-xs font-semibold text-ui-ink"
           >
             {tag}
           </span>
@@ -159,7 +159,7 @@ export const CheckIcon = () => (
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="flex-none text-tcl-navy"
+    className="flex-none text-ui-ink"
   >
     <circle cx="9" cy="9" r="8" />
     <path d="M5.5 9.2l2.3 2.3 4.7-4.8" />
@@ -202,7 +202,7 @@ export function TechChips({
           key={c}
           className={cn(
             'rounded-2xl border px-3 py-[7px] text-[13px] font-semibold',
-            dark ? 'border-tcl-darkBorder bg-tcl-darkSurface text-[#E3E6EF]' : 'border-[#DCE3E9] bg-white text-tcl-navy',
+            dark ? 'border-tcl-darkBorder bg-tcl-darkSurface text-[#E3E6EF]' : 'border-ui-line2 bg-ui-surface text-ui-ink',
           )}
         >
           {c}
@@ -214,8 +214,8 @@ export function TechChips({
 
 export const btn = {
   base: 'inline-flex h-12 items-center whitespace-nowrap rounded-full px-[22px] text-[15px] font-semibold no-underline transition-colors',
-  primary: 'bg-tcl-navy text-white hover:bg-[#1A2E63]',
-  secondary: 'border border-[#D5DEE6] bg-white text-tcl-navy hover:border-tcl-navy',
+  primary: 'bg-ui-primary text-ui-on-primary hover:bg-ui-primary-hover',
+  secondary: 'border border-ui-field bg-ui-surface text-ui-ink hover:border-ui-ink',
   small: 'h-11 text-sm',
 };
 

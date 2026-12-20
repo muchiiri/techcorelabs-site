@@ -24,7 +24,7 @@ export function Approach() {
       <Copy chapter={c} />
       <VisualBox>
         <svg className="absolute left-0 top-0" width="760" height="600" viewBox="0 0 760 600">
-          <circle cx="390" cy="310" r="250" fill="none" stroke="#DCE3E9" strokeWidth="3" />
+          <circle cx="390" cy="310" r="250" fill="none" className="stroke-ui-line2" strokeWidth="3" />
           <circle
             data-a="ring"
             cx="390"
@@ -45,13 +45,13 @@ export function Approach() {
                 cy={n.y}
                 r="13"
                 strokeWidth="3"
-                className="fill-white stroke-[#C5D0DA] group-data-on:fill-tcl-red group-data-on:stroke-tcl-red"
+                className="fill-ui-surface stroke-ui-ring group-data-on:fill-tcl-red group-data-on:stroke-tcl-red"
               />
               <text
                 x={n.x}
                 y={n.y + 4.5}
                 textAnchor="middle"
-                className="fill-tcl-muted text-[13px] font-bold group-data-on:fill-white"
+                className="fill-ui-muted text-[13px] font-bold group-data-on:fill-white"
               >
                 {k + 1}
               </text>
@@ -62,7 +62,7 @@ export function Approach() {
           <div
             key={s.name}
             data-a="stage-label"
-            className="absolute w-[150px] text-sm font-semibold text-tcl-muted data-on:text-tcl-navy mob:hidden"
+            className="absolute w-[150px] text-sm font-semibold text-ui-muted data-on:text-ui-ink mob:hidden"
             style={abs(LABELS[k][0], LABELS[k][1], { textAlign: LABELS[k][2] })}
           >
             {s.name}
@@ -71,7 +71,7 @@ export function Approach() {
       </VisualBox>
       {stages[0] && (
         <Card title={`Stage 01 — ${stages[0].name}`} titleHook="stage-title" ariaHidden>
-          <p data-a="stage-text" className="m-0 min-h-[63px] text-sm leading-normal text-tcl-muted">
+          <p data-a="stage-text" className="m-0 min-h-[63px] text-sm leading-normal text-ui-muted">
             {stages[0].text}
           </p>
         </Card>

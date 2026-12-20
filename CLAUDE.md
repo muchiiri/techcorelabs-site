@@ -41,7 +41,7 @@ Build the production website for **TechCoreLabs Inc.** (Tech Core Labs), a multi
 
 - Copy comes from `content.json`, which was written from the company profile. Don't invent statistics, client names, testimonials or results.
 - The data dashboard, the chat exchange and the browser mock-up are illustrations. Keep the "Illustrative dashboard" and "Example" labels.
-- Contact: connect@techcorelabs.com · www.techcorelabs.space
+- Contact: connect@techcorelabs.com · +254 111 440 850 (the website address is no longer listed on the page)
 
 ## Must-haves
 

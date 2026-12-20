@@ -13,7 +13,7 @@ export function CloudInfrastructure() {
             <div
               key={unit}
               data-a="unit"
-              className="absolute left-0 flex h-[70px] w-full items-center justify-between rounded-xl bg-tcl-navy px-5 text-white shadow-[0_10px_24px_rgba(11,27,43,.15)]"
+              className="absolute left-0 flex h-[70px] w-full items-center justify-between rounded-xl bg-ui-unit px-5 text-white shadow-[0_10px_24px_rgba(11,27,43,.15)]"
               style={{ top: k * 84 }}
             >
               <span className="text-[15px] font-semibold">{unit}</span>
@@ -32,9 +32,9 @@ export function CloudInfrastructure() {
           height="160"
           viewBox="0 0 140 160"
         >
-          <path d="M70 8 L128 30 V78 C128 116 102 142 70 154 C38 142 12 116 12 78 V30 Z" fill="#0F2251" />
-          <rect x="48" y="74" width="44" height="34" rx="6" fill="#fff" />
-          <path d="M56 74 V62 a14 14 0 0 1 28 0 V74" fill="none" stroke="#fff" strokeWidth="7" />
+          <path d="M70 8 L128 30 V78 C128 116 102 142 70 154 C38 142 12 116 12 78 V30 Z" className="fill-ui-strong" />
+          <rect x="48" y="74" width="44" height="34" rx="6" className="fill-ui-on-strong" />
+          <path d="M56 74 V62 a14 14 0 0 1 28 0 V74" fill="none" className="stroke-ui-on-strong" strokeWidth="7" />
         </svg>
         <TechChips items={c.chips} left={110} />
       </VisualBox>

@@ -17,7 +17,7 @@ export function FloatingControls({ ci, talkOpen }: { ci: number; talkOpen: boole
         aria-hidden={showTop ? undefined : true}
         onClick={() => go(0)}
         className={cn(
-          'mr-1 flex size-11 items-center justify-center rounded-full border border-[#DCE2E8] bg-white text-tcl-navy shadow-[0_6px_20px_rgba(0,0,0,.22)] transition duration-200',
+          'mr-1 flex size-11 items-center justify-center rounded-full border border-ui-line2 bg-ui-surface text-ui-ink shadow-[0_6px_20px_rgba(0,0,0,.22)] transition duration-200',
           !showTop && 'pointer-events-none translate-y-2.5 opacity-0',
         )}
       >
@@ -29,7 +29,7 @@ export function FloatingControls({ ci, talkOpen }: { ci: number; talkOpen: boole
         aria-controls="talk-panel"
         aria-expanded={talkOpen}
         onClick={(e) => toggleTalk(e.currentTarget)}
-        className="flex size-[52px] items-center justify-center rounded-full bg-[#1F1F1F] text-white shadow-[0_6px_20px_rgba(0,0,0,.22)] transition-transform hover:scale-105"
+        className="flex size-[52px] items-center justify-center rounded-full bg-ui-chat text-ui-on-chat shadow-[0_6px_20px_rgba(0,0,0,.22)] transition-transform hover:scale-105"
       >
         <ChatIcon />
       </button>

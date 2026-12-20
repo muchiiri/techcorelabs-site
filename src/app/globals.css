@@ -14,6 +14,102 @@
  * Base classes describe the desktop stage (1440×810); `mob:` overrides them
  * for the mobile stage (390×844).
  */
+/* Dark theme: class-based (html.dark), set before first paint by the head script. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Semantic colours for the light chapters and overlays. Each has a light and a
+ * dark value (html.dark below), so components use `bg-ui-surface`, `text-ui-ink`…
+ * The dark chapters (06 AI & Automation, 10 Values) keep their fixed navy palette.
+ */
+@theme inline {
+  --color-ui-ground: var(--c-ground);
+  --color-ui-cloud: var(--c-cloud);
+  --color-ui-surface: var(--c-surface);
+  --color-ui-sunken: var(--c-sunken);
+  --color-ui-soft: var(--c-soft);
+  --color-ui-ink: var(--c-ink);
+  --color-ui-muted: var(--c-muted);
+  --color-ui-line: var(--c-line);
+  --color-ui-line2: var(--c-line-2);
+  --color-ui-field: var(--c-field);
+  --color-ui-ring: var(--c-ring);
+  --color-ui-seg: var(--c-seg);
+  --color-ui-strong: var(--c-strong);
+  --color-ui-on-strong: var(--c-on-strong);
+  --color-ui-unit: var(--c-unit);
+  --color-ui-primary: var(--c-primary);
+  --color-ui-primary-hover: var(--c-primary-hover);
+  --color-ui-on-primary: var(--c-on-primary);
+  --color-ui-placeholder: var(--c-placeholder);
+  --color-ui-danger-bg: var(--c-danger-bg);
+  --color-ui-danger-ink: var(--c-danger-ink);
+  --color-ui-accent-bg: var(--c-accent-bg);
+  --color-ui-chat: var(--c-chat);
+  --color-ui-on-chat: var(--c-on-chat);
+}
+
+:root {
+  --c-ground: #f6f7fa;
+  --c-cloud: #eceef4;
+  --c-surface: #ffffff;
+  --c-sunken: #f1f5f8;
+  --c-soft: #e6e9f2;
+  --c-ink: #0f2251;
+  --c-muted: #4a5573;
+  --c-line: #e1e6eb;
+  --c-line-2: #dce3e9;
+  --c-field: #d5dee6;
+  --c-ring: #c5d0da;
+  --c-seg: #cbd3da;
+  --c-strong: #0f2251;
+  --c-on-strong: #ffffff;
+  --c-unit: #0f2251;
+  --c-sk-1: #d5dee6;
+  --c-sk-2: #cacedc;
+  --c-sk-3: #e6ecf1;
+  --c-primary: #0f2251;
+  --c-primary-hover: #1a2e63;
+  --c-on-primary: #ffffff;
+  --c-placeholder: #7c8d9e;
+  --c-danger-bg: #fbeae7;
+  --c-danger-ink: #8a2416;
+  --c-accent-bg: #fbeae7;
+  --c-chat: #1f1f1f;
+  --c-on-chat: #ffffff;
+}
+
+html.dark {
+  color-scheme: dark;
+  --c-ground: #0a1330;
+  --c-cloud: #0d1a3e;
+  --c-surface: #13224b;
+  --c-sunken: #0f1c42;
+  --c-soft: #22356b;
+  --c-ink: #e9edf7;
+  --c-muted: #a9b3cc;
+  --c-line: #22356a;
+  --c-line-2: #2a3e78;
+  --c-field: #34498a;
+  --c-ring: #3a5090;
+  --c-seg: #2c4180;
+  --c-strong: #c3c9dc;
+  --c-on-strong: #0f2251;
+  --c-unit: #1d3170;
+  --c-sk-1: #2e4380;
+  --c-sk-2: #384870;
+  --c-sk-3: #1b2c5c;
+  --c-primary: #ffffff;
+  --c-primary-hover: #cacedc;
+  --c-on-primary: #0f2251;
+  --c-placeholder: #7e8aae;
+  --c-danger-bg: #3b1d24;
+  --c-danger-ink: #f6b3a6;
+  --c-accent-bg: #3a1f2e;
+  --c-chat: #ffffff;
+  --c-on-chat: #0f2251;
+}
+
 @custom-variant mob {
   @media (max-width: 699.98px), (max-aspect-ratio: 4/5) {
     @slot;
@@ -26,11 +122,11 @@
   }
   html,
   body {
-    background: var(--tcl-ground);
+    background: var(--c-ground);
   }
   body {
     font-family: var(--font-inter), system-ui, sans-serif;
-    color: var(--tcl-ink);
+    color: var(--c-ink);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -80,9 +176,183 @@
     will-change: transform;
   }
 
+  /*
+   * Dark mark layers: CSS backgrounds, so they only download when needed — in the
+   * dark theme, or once the page is idle (html.dark-ready) for the dark chapters.
+   */
+  html:is(.dark, .dark-ready) [data-layer] [data-dark] {
+    background: var(--dark-layer) center / contain no-repeat;
+  }
+  [data-layer='outer'] {
+    --dark-layer: url('/img/mark/dark-outer-1024.webp');
+  }
+  [data-layer='arc'] {
+    --dark-layer: url('/img/mark/dark-arc-1024.webp');
+  }
+  [data-layer='upper'] {
+    --dark-layer: url('/img/mark/dark-upper-1024.webp');
+  }
+  [data-layer='lower'] {
+    --dark-layer: url('/img/mark/dark-lower-1024.webp');
+  }
+  @media (max-width: 699.98px), (max-aspect-ratio: 4/5) {
+    [data-layer='outer'] {
+      --dark-layer: url('/img/mark/dark-outer-512.webp');
+    }
+    [data-layer='arc'] {
+      --dark-layer: url('/img/mark/dark-arc-512.webp');
+    }
+    [data-layer='upper'] {
+      --dark-layer: url('/img/mark/dark-upper-512.webp');
+    }
+    [data-layer='lower'] {
+      --dark-layer: url('/img/mark/dark-lower-512.webp');
+    }
+  }
+  /* Before the engine takes over, the dark theme shows the dark layers straight away. */
+  html.dark:not(.story-live) [data-dark] {
+    opacity: 1;
+  }
+
   dialog::backdrop {
     background: rgb(15 34 81 / 0.45);
   }
+  html.dark dialog::backdrop {
+    background: rgb(3 8 24 / 0.7);
+  }
+
+  /* ---- Theme toggle icon: moon (light theme) morphs into sun (dark theme) ---- */
+  .theme-icon :is(.ti-core, .ti-cut, .ti-rays) {
+    transition:
+      r 0.5s var(--tcl-ease-in-out),
+      cx 0.5s var(--tcl-ease-in-out),
+      cy 0.5s var(--tcl-ease-in-out),
+      transform 0.5s var(--tcl-ease-in-out),
+      opacity 0.3s;
+    transform-origin: 12px 12px;
+  }
+  .theme-icon .ti-core {
+    r: 8.5px;
+  }
+  .theme-icon .ti-cut {
+    cx: 17px;
+    cy: 7px;
+  }
+  .theme-icon .ti-rays {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.6);
+  }
+  html.dark .theme-icon .ti-core {
+    r: 4.6px;
+  }
+  html.dark .theme-icon .ti-cut {
+    cx: 28px;
+    cy: -4px;
+  }
+  html.dark .theme-icon .ti-rays {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.12s;
+  }
+
+  /*
+   * ---- Search: the magnifier rolls along the bar, unrolling a red line behind it,
+   * then the field slides out over that line. Closing plays it in reverse. ----
+   * --roll is the distance the icon travels (field width minus one button).
+   */
+  .site-search {
+    --roll: 256px;
+    /* About roll ÷ button radius (a wheel rolling), rounded to whole turns so the icon lands upright. */
+    --spin: -720deg;
+  }
+  @media (max-width: 699.98px), (max-aspect-ratio: 4/5) {
+    .site-search {
+      --roll: 170px;
+      --spin: -360deg;
+    }
+  }
+  .site-search .ss-trigger {
+    transition:
+      transform 0.55s cubic-bezier(0.55, 0, 0.25, 1) 0.2s,
+      color 0.2s,
+      background-color 0.2s;
+  }
+  .site-search .ss-trigger > svg {
+    transition: transform 0.55s cubic-bezier(0.55, 0, 0.25, 1) 0.2s;
+  }
+  .site-search .ss-line {
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.55s cubic-bezier(0.55, 0, 0.25, 1) 0.2s;
+  }
+  .site-search .ss-panel {
+    clip-path: inset(0 0 0 calc(100% - 44px) round 22px);
+    opacity: 0;
+    transition:
+      clip-path 0.45s cubic-bezier(0.33, 1, 0.68, 1),
+      opacity 0.2s 0.25s;
+  }
+  .site-search .ss-input,
+  .site-search .ss-close {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(28px);
+    transition:
+      opacity 0.2s,
+      transform 0.3s var(--tcl-ease-out),
+      visibility 0s 0.3s;
+  }
+  .site-search[data-open] .ss-trigger {
+    transform: translateX(calc(-1 * var(--roll)));
+    transition-delay: 0s, 0s, 0s;
+  }
+  .site-search[data-open] .ss-trigger > svg {
+    transform: rotate(var(--spin));
+    transition-delay: 0s;
+  }
+  /* The input has no outline of its own: the whole field shows the red focus ring. */
+  .site-search[data-open]:has(.ss-input:focus-visible) .ss-panel {
+    outline: 3px solid var(--tcl-red);
+    outline-offset: 2px;
+  }
+  .site-search[data-open] .ss-line {
+    transform: scaleX(1);
+    transition-delay: 0s;
+  }
+  .site-search[data-open] .ss-panel {
+    clip-path: inset(0 0 0 0 round 22px);
+    opacity: 1;
+    transition:
+      clip-path 0.5s cubic-bezier(0.33, 1, 0.68, 1) 0.4s,
+      opacity 0.15s 0.4s;
+  }
+  .site-search[data-open] :is(.ss-input, .ss-close) {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0.6s, 0.6s, 0s;
+  }
+}
+
+/*
+ * Ink transition between themes (View Transitions API). The new theme is revealed
+ * through an ink-blot mask that grows from the toggle; see src/lib/theme.ts.
+ */
+/* The ink must reveal the finished theme, not colours still fading: pause transitions
+   (except the toggle's own moon→sun morph) while it plays. */
+html.ink-transition *:not(.theme-icon, .theme-icon *) {
+  transition: none !important;
+}
+html.ink-transition::view-transition-old(root),
+html.ink-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.ink-transition::view-transition-new(root) {
+  mask-image: var(--ink-mask);
+  mask-repeat: no-repeat;
+  -webkit-mask-image: var(--ink-mask);
+  -webkit-mask-repeat: no-repeat;
 }
 
 /*

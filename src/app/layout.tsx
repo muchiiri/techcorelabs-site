@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Outfit } from 'next/font/google';
 import { content, site } from '@/content';
 import { MOBILE_QUERY, STAGE } from '@/story/config';
+import { themeScript } from '@/lib/theme';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -62,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: stageScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + stageScript }} />
         {plausibleDomain && <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js" />}
       </head>
       <body>{children}</body>

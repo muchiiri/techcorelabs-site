@@ -102,7 +102,7 @@ export function EnquiryDialog({ open, onClose }: { open: boolean; onClose: () =>
   }
 
   const field =
-    'block w-full rounded-xl border border-[#D5DEE6] bg-white px-3.5 text-[15px] text-tcl-navy placeholder:text-[#7C8D9E] focus:border-tcl-navy';
+    'block w-full rounded-xl border border-ui-field bg-ui-surface px-3.5 text-[15px] text-ui-ink placeholder:text-ui-placeholder focus:border-ui-ink';
   const label = 'mb-1.5 block text-[13px] font-semibold';
 
   return (
@@ -111,13 +111,13 @@ export function EnquiryDialog({ open, onClose }: { open: boolean; onClose: () =>
       aria-labelledby="enquiry-title"
       onClose={onClose}
       data-lenis-prevent
-      className="m-auto max-h-[calc(100dvh-32px)] w-[min(500px,calc(100vw-32px))] overflow-auto rounded-[18px] bg-white p-6 text-tcl-navy shadow-float mob:p-5"
+      className="m-auto max-h-[calc(100dvh-32px)] w-[min(500px,calc(100vw-32px))] overflow-auto rounded-[18px] bg-ui-surface p-6 text-ui-ink shadow-float mob:p-5"
     >
       <button
         type="button"
         aria-label="Close"
         onClick={onClose}
-        className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-lg text-tcl-muted hover:text-tcl-navy"
+        className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-lg text-ui-muted hover:text-ui-ink"
       >
         <CloseIcon />
       </button>
@@ -131,14 +131,14 @@ export function EnquiryDialog({ open, onClose }: { open: boolean; onClose: () =>
           <button
             type="button"
             onClick={onClose}
-            className="mt-5 flex h-12 w-full items-center justify-center rounded-full bg-tcl-navy font-semibold text-white"
+            className="mt-5 flex h-12 w-full items-center justify-center rounded-full bg-ui-primary font-semibold text-ui-on-primary"
           >
             Close
           </button>
         </div>
       ) : (
         <>
-          <p className="m-0 mb-5 text-[15px] leading-normal text-tcl-muted">{e.line}</p>
+          <p className="m-0 mb-5 text-[15px] leading-normal text-ui-muted">{e.line}</p>
           <form method="POST" action={ENQUIRY_ENDPOINT} onSubmit={submit} className="flex flex-col gap-4">
             {/* Honeypot: off-screen rather than display:none, since some bots skip hidden fields. */}
             <div aria-hidden="true" className="absolute -left-[9999px] top-0 h-px w-px overflow-hidden">
@@ -214,7 +214,7 @@ export function EnquiryDialog({ open, onClose }: { open: boolean; onClose: () =>
             </div>
 
             {(status === 'error' || status === 'limited') && (
-              <p role="alert" className="m-0 rounded-xl bg-[#FBEAE7] px-3.5 py-3 text-sm leading-normal text-[#8A2416]">
+              <p role="alert" className="m-0 rounded-xl bg-ui-danger-bg px-3.5 py-3 text-sm leading-normal text-ui-danger-ink">
                 {status === 'limited' ? e.limited : e.error}{' '}
                 <a className="font-semibold underline" href={`mailto:${contact.email}?subject=New%20project`}>
                   {contact.email}
@@ -226,13 +226,13 @@ export function EnquiryDialog({ open, onClose }: { open: boolean; onClose: () =>
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="flex h-12 items-center justify-center rounded-full bg-tcl-navy text-[15px] font-semibold text-white hover:bg-[#1A2E63] disabled:opacity-60"
+              className="flex h-12 items-center justify-center rounded-full bg-ui-primary text-[15px] font-semibold text-ui-on-primary hover:bg-ui-primary-hover disabled:opacity-60"
             >
               {status === 'sending' ? e.sending : e.submit}
             </button>
-            <p className="m-0 text-center text-[13px] text-tcl-muted">
+            <p className="m-0 text-center text-[13px] text-ui-muted">
               {e.alternative}{' '}
-              <a className="font-semibold text-tcl-navy underline-offset-2 hover:underline" href={`mailto:${contact.email}?subject=New%20project`}>
+              <a className="font-semibold text-ui-ink underline-offset-2 hover:underline" href={`mailto:${contact.email}?subject=New%20project`}>
                 {contact.email}
               </a>
             </p>

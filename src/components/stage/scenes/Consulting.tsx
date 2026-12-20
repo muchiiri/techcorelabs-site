@@ -26,7 +26,7 @@ export function Consulting() {
               strokeDasharray="100"
               strokeDashoffset="100"
               fill="none"
-              stroke="#0F2251"
+              className="stroke-ui-strong"
               strokeWidth="2"
             />
           ))}
@@ -37,7 +37,7 @@ export function Consulting() {
               cx={n.x}
               cy={n.y}
               r="9"
-              fill="#fff"
+              className="fill-ui-surface"
               stroke="#CE3824"
               strokeWidth="4"
             />

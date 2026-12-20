@@ -3,7 +3,7 @@
   "tagline": "Engineering technology. Empowering business.",
   "contact": {
     "email": "connect@techcorelabs.com",
-    "website": "https://www.techcorelabs.space"
+    "phone": "+254 111 440 850"
   },
   "site": {
     "url": "https://www.techcorelabs.space",
@@ -18,11 +18,20 @@
     ],
     "navCta": "Start a project",
     "footer": { "previous": "Previous", "next": "Next" },
+    "theme": { "toggle": "Dark mode" },
+    "search": {
+      "open": "Search the site",
+      "close": "Close search",
+      "label": "Search",
+      "placeholder": "Search services, industries…",
+      "empty": "No matches. Try “cloud”, “AI” or “healthcare”.",
+      "hint": "Type to search all 11 chapters"
+    },
     "talk": {
       "title": "Talk to us",
       "line": "Have a project in mind? Tell us about your business challenge.",
       "emailLabel": "Email",
-      "websiteLabel": "Website",
+      "phoneLabel": "Phone",
       "copy": "Copy",
       "copied": "Copied",
       "cta": "Start a project"
@@ -342,7 +351,7 @@
       "h1": "Let’s build the future of your business, together.",
       "ctas": [
         "Start a project",
-        "techcorelabs.space"
+        "Call us"
       ]
     }
   ]

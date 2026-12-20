@@ -9,6 +9,7 @@ const organization = {
   url: site.url,
   logo: `${site.url}/img/logo/symbol.png`,
   email: contact.email,
+  telephone: contact.phone.replace(/\s+/g, ''),
   slogan: content.tagline,
   description: site.description,
 };

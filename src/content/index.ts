@@ -63,5 +63,5 @@ export function chapterById<T extends ChapterId>(id: T): Chapter {
 
 export const chapterIndex = (id: string) => CHAPTER_IDS.indexOf(id as ChapterId);
 
-/** "www.techcorelabs.space" */
-export const websiteHost = contact.website.replace(/^https?:\/\//, '');
+/** Phone number in tel: form (digits and leading +). */
+export const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, '')}`;

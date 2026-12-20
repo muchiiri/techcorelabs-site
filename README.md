@@ -76,7 +76,9 @@ The page is one pinned, full-viewport **stage** inside a tall scroll track. Scro
 | Scroll engine: Lenis, ScrollTrigger (`scrub: true`), intro handover, reduced motion | `src/story/engine.ts` |
 | Page shell, overlays, actions | `src/components/Story.tsx` |
 | The 11 chapters | `src/components/stage/scenes/*` |
-| Nav, footer, animated `<Mark>` | `src/components/stage/*` |
+| Nav, footer, animated `<Mark>`, search, theme toggle | `src/components/stage/*` |
+| Light/dark theme and the ink transition | `src/lib/theme.ts`, theme colours in `src/app/globals.css` |
+| Site search index | `src/lib/search.ts` |
 | Talk-to-us panel, mobile menu, enquiry dialog, floating buttons | `src/components/overlays/*` |
 | Contact form email function and anti-spam rules | `netlify/functions/contact.mts`, `netlify/lib/contact.ts` |
 | All copy | `content/content.json` (typed in `src/content/index.ts`) |
@@ -88,17 +90,27 @@ The page is one pinned, full-viewport **stage** inside a tall scroll track. Scro
 
 **The intro.** The intro runs as CSS keyframes from first paint (`globals.css`), so the first screen animates even before JavaScript loads. The engine is loaded with a dynamic import after hydration. It reads how far the CSS intro has got, renders that same frame, and takes over.
 
+**Light and dark themes.** The theme is a `dark` class on `<html>`, set before first paint from the visitor's saved choice, or else their system setting.
+- **Colours:** light-chapter colours are CSS variables (`--c-*` in `globals.css`), used through `ui-*` Tailwind colours such as `bg-ui-surface` and `text-ui-ink`. Use these, not hex values, so new UI follows the theme. The two navy chapters (AI & Automation, Values) look the same in both themes.
+- **The ink switch:** the toggle uses the View Transitions API. The new theme is revealed through an ink-blot mask that grows from the button. Browsers without View Transitions, and visitors with reduced motion, switch instantly.
+- **Theme images:** in the dark theme, the mark uses its `dark-*` layers on every chapter, and the closing wordmark uses its reversed version.
+
+**Search.** The magnifier in the top bar rolls along the bar and unrolls a red line, then the search field slides out. It searches everything in `content.json` (chapters, services, tech, stages, industries, values, contact details) and jumps to the matching chapter.
+- **Shortcuts:** `/` or Ctrl/⌘+K open it.
+- **Keyboard:** arrow keys move through the results, Enter goes to one, Escape closes.
+
 **Reduced motion.** With `prefers-reduced-motion`, there's no smooth scrolling or scrubbing. Each chapter jumps to its rest state, and the cycling chapters (approach, industries, values) step through their items as you scroll.
 
 **Accessibility.**
 - Hidden chapters are `visibility: hidden`, so screen readers and the Tab key only reach the current one.
 - The cycling cards have a screen-reader list of all their items.
-- Escape closes the menu, the "Talk to us" panel and the enquiry dialog.
+- Escape closes the menu, the search, the "Talk to us" panel and the enquiry dialog.
+- The search is an ARIA combobox with a listbox of results. The theme toggle is a toggle button (`aria-pressed`).
 - Focus rings are red, 3 px.
 
 ### Editing content
 
-Edit `content/content.json`. Chapter copy is under `chapters`; nav labels, the "Talk to us" panel and the form labels are under `site`. Don't invent statistics, clients or results. The dashboard, chat and browser mock-up are illustrations and keep their "Illustrative dashboard" / "Example" labels.
+Edit `content/content.json`. Chapter copy is under `chapters`; nav labels, the "Talk to us" panel, search, theme toggle and form labels are under `site`. Contact details (email, phone) are under `contact`. Don't invent statistics, clients or results. The dashboard, chat and browser mock-up are illustrations and keep their "Illustrative dashboard" / "Example" labels.
 
 To change timing, edit `TIMINGS` and `MARK_KEYS` in `src/story/config.ts`. Chapter-relative tween times live in `src/story/timeline.ts`.
 

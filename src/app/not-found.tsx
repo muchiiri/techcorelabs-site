@@ -7,7 +7,7 @@ export default function NotFound() {
       <h1 className="display m-0 text-[44px]">This page doesn’t exist.</h1>
       <Link
         href="/"
-        className="inline-flex h-12 items-center rounded-full bg-tcl-navy px-[22px] text-[15px] font-semibold text-white"
+        className="inline-flex h-12 items-center rounded-full bg-ui-primary px-[22px] text-[15px] font-semibold text-ui-on-primary"
       >
         Back to TechCoreLabs
       </Link>

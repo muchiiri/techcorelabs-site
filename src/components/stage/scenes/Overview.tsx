@@ -27,7 +27,7 @@ export function Overview() {
         {c.chips?.map((chip) => (
           <li
             key={chip}
-            className="rounded-[18px] border border-[#DCE3E9] bg-white px-3.5 py-2 text-[13px] font-semibold mob:px-2.5 mob:py-1.5 mob:text-xs"
+            className="rounded-[18px] border border-ui-line2 bg-ui-surface px-3.5 py-2 text-[13px] font-semibold mob:px-2.5 mob:py-1.5 mob:text-xs"
           >
             {chip}
           </li>

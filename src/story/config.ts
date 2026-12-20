@@ -30,9 +30,10 @@ export type ChapterTiming = {
   nav: number;
 };
 
-const GROUND = '#F6F7FA';
+// Light chapters follow the theme (CSS variables in globals.css); dark chapters stay navy.
+const GROUND = 'var(--c-ground)';
 const NAVY = '#0F2251';
-const CLOUD = '#ECEEF4';
+const CLOUD = 'var(--c-cloud)';
 
 export const TIMINGS: ChapterTiming[] = [
   { id: 'overview', start: 0, dur: 4.5, bg: GROUND, dark: false, nav: 0 },
@@ -99,4 +100,8 @@ export const MARK_KEYS: Record<Mode, MarkKey[]> = {
 export const MARK_BASE: Record<Mode, number> = { desk: 520, mob: 270 };
 
 /** Scroll position (as a fraction of the scrollable length) of each chapter anchor. */
-export const anchorTime = (i: number) => TIMINGS[i].start + (i ? ANCHOR_OFFSET : 0);
+/** Contact lands later, once the email/phone line and wordmark have entered (timeline: s+1.6 → s+2.2). */
+const CONTACT_ANCHOR_OFFSET = 2.3;
+
+export const anchorTime = (i: number) =>
+  TIMINGS[i].start + (i === 0 ? 0 : i === TIMINGS.length - 1 ? CONTACT_ANCHOR_OFFSET : ANCHOR_OFFSET);

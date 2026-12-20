@@ -25,6 +25,8 @@ const images = [
   [src('logo', 'tcl-logo-horizontal-white.png'), 'img/logo/logo-horizontal-white', [600]],
   // Closing wordmark (980 px wide on the desktop stage, 330 px on mobile).
   [src('logo', 'tcl-wordmark-o.png'), 'img/logo/wordmark-o', [800, 2400]],
+  // White version for the dark theme.
+  [src('logo', 'tcl-wordmark-o-reversed.png'), 'img/logo/wordmark-o-reversed', [800, 2400]],
   // Symbol for structured data / misc.
   [src('logo', 'tcl-symbol.png'), 'img/logo/symbol', [512]],
 ];

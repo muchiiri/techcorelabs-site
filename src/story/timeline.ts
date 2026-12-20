@@ -23,6 +23,8 @@ export type StoryCtx = {
   reduced: boolean;
   /** Reduced motion only: 0→1 scroll progress through the current chapter. */
   local: number;
+  /** Dark theme: the mark uses its dark layers and the chrome is dark on every chapter. */
+  themeDark: boolean;
 };
 
 export type Chrome = { ci: number; dark: boolean };
@@ -387,8 +389,8 @@ export function createStory(root: HTMLElement, ctx: StoryCtx, onChrome: (c: Chro
     put(Ll, 'transform', `translate(${n(-12 * (1 - a3) - 1 * sep)}%, ${n(12 * (1 - a3) + 2.9 * sep)}%)`);
     put(Ll, 'opacity', n(oLower));
 
-    // Dark chapters crossfade to the dark-* layers.
-    const dk = darkAt(t);
+    // Dark chapters (or the dark theme) crossfade to the dark-* layers.
+    const dk = ctx.themeDark ? 1 : darkAt(t);
     darkImgs.forEach((im) => put(im, 'opacity', n(dk)));
 
     // Soft red glow: peaks as the sphere closes, and on DE / AI / Values.

@@ -16,6 +16,8 @@ export type Engine = {
   go: (i: number) => void;
   /** Stop/resume page scrolling while a modal is open. */
   lockScroll: (locked: boolean) => void;
+  /** Re-render at once for the new theme (call inside the theme switch's DOM update). */
+  setThemeDark: (dark: boolean) => void;
   destroy: () => void;
 };
 
@@ -35,7 +37,12 @@ export function startStory({
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mq = matchMedia(MOBILE_QUERY);
-  const ctx: StoryCtx = { mode: mq.matches ? 'mob' : 'desk', reduced, local: 0 };
+  const ctx: StoryCtx = {
+    mode: mq.matches ? 'mob' : 'desk',
+    reduced,
+    local: 0,
+    themeDark: document.documentElement.classList.contains('dark'),
+  };
   const anchors = CHAPTER_IDS.map((id) => document.getElementById(id));
 
   // Arriving on a chapter hash: start there.
@@ -148,6 +155,11 @@ export function startStory({
         window.scrollTo({ top, behavior: 'instant' as ScrollBehavior });
       }
       history.replaceState(null, '', `#${CHAPTER_IDS[target]}`);
+    },
+    setThemeDark(dark) {
+      ctx.themeDark = dark;
+      dirty = true;
+      render();
     },
     lockScroll(locked) {
       if (lenis) {

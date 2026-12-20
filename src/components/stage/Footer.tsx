@@ -13,7 +13,7 @@ export function Footer({ ci, dark }: { ci: number; dark: boolean }) {
       className={cn(
         'absolute inset-x-12 bottom-0 z-[60] flex h-14 items-center justify-between border-t transition-colors duration-300',
         'mob:inset-x-6 mob:h-[60px] mob:border-t-0',
-        dark ? 'border-tcl-darkBorder text-white' : 'border-[#DCE3E9] text-tcl-navy',
+        dark ? 'border-tcl-darkBorder text-white' : 'border-ui-line2 text-ui-ink',
       )}
     >
       <p className="m-0 w-[300px] whitespace-nowrap text-xs font-semibold uppercase tracking-[0.08em] mob:w-auto">
@@ -26,7 +26,7 @@ export function Footer({ ci, dark }: { ci: number; dark: boolean }) {
             key={c.id}
             className={cn(
               'block h-[3px] w-8 rounded-sm transition-colors mob:w-auto mob:flex-1',
-              k === ci ? 'bg-tcl-red' : k < ci ? 'bg-[#7C8D9E]' : dark ? 'bg-tcl-darkBorder' : 'bg-[#CBD3DA]',
+              k === ci ? 'bg-tcl-red' : k < ci ? 'bg-[#7C8D9E]' : dark ? 'bg-tcl-darkBorder' : 'bg-ui-seg',
             )}
           />
         ))}
@@ -47,7 +47,7 @@ function Step({ dir, target, dark }: { dir: 'prev' | 'next'; target: number | nu
   const className = cn(
     'flex min-h-11 items-center gap-1.5 text-[13px] font-semibold',
     'mob:size-10 mob:min-h-10 mob:justify-center mob:rounded-full mob:border',
-    dark ? 'mob:border-tcl-darkBorder' : 'mob:border-[#CBD3DA]',
+    dark ? 'mob:border-tcl-darkBorder' : 'mob:border-ui-seg',
   );
   const content = (
     <>

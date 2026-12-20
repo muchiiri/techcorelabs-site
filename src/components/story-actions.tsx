@@ -8,6 +8,8 @@ export type StoryActions = {
   toggleTalk: (opener?: HTMLElement | null) => void;
   openMenu: (opener?: HTMLElement | null) => void;
   openEnquiry: (opener?: HTMLElement | null) => void;
+  /** Switch light/dark; the new theme spreads from `from` like ink. */
+  toggleTheme: (from?: HTMLElement | null) => void;
 };
 
 const noop = () => {};
@@ -16,6 +18,7 @@ export const StoryActionsContext = createContext<StoryActions>({
   toggleTalk: noop,
   openMenu: noop,
   openEnquiry: noop,
+  toggleTheme: noop,
 });
 
 export const useStoryActions = () => useContext(StoryActionsContext);

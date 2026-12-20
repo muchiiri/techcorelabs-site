@@ -6,16 +6,32 @@ import { ChapterLink } from '../ChapterLink';
 import { ChatIcon, MenuIcon } from '../icons';
 import { useStoryActions } from '../story-actions';
 import { Dot, btn } from './primitives';
+import { SiteSearch } from './SiteSearch';
+import { ThemeToggle } from './ThemeToggle';
 
-export function TopNav({ ci, dark, talkOpen }: { ci: number; dark: boolean; talkOpen: boolean }) {
-  const { toggleTalk, openMenu } = useStoryActions();
+/**
+ * Top bar. `dark` is true on dark chapters and in the dark theme (white text);
+ * the `dark:` classes cover the dark theme before the story engine has loaded.
+ */
+export function TopNav({
+  ci,
+  dark,
+  talkOpen,
+  themeDark,
+}: {
+  ci: number;
+  dark: boolean;
+  talkOpen: boolean;
+  themeDark: boolean;
+}) {
+  const { toggleTalk, openMenu, toggleTheme } = useStoryActions();
   const active = TIMINGS[ci].nav;
   return (
     <header
       className={cn(
         'absolute inset-x-0 top-0 z-[60] flex h-20 items-center justify-between px-12 transition-colors duration-300',
         'mob:h-[68px] mob:pl-5 mob:pr-3',
-        dark ? 'text-white' : 'text-tcl-navy',
+        dark ? 'text-white' : 'text-ui-ink dark:text-white',
       )}
     >
       <ChapterLink to="overview" aria-label="Tech Core Labs — back to start" className="flex items-center rounded-lg">
@@ -24,14 +40,14 @@ export function TopNav({ ci, dark, talkOpen }: { ci: number; dark: boolean; talk
           width={600}
           height={130}
           alt=""
-          className={cn('h-10 w-auto mob:h-8', dark ? 'hidden' : 'block')}
+          className={cn('h-10 w-auto mob:h-8', dark ? 'hidden' : 'block dark:hidden')}
         />
         <img
           src="/img/logo/logo-horizontal-white-600.webp"
           width={600}
           height={130}
           alt=""
-          className={cn('h-10 w-auto mob:h-8', dark ? 'block' : 'hidden')}
+          className={cn('h-10 w-auto mob:h-8', dark ? 'block' : 'hidden dark:block')}
         />
       </ChapterLink>
 
@@ -52,26 +68,28 @@ export function TopNav({ ci, dark, talkOpen }: { ci: number; dark: boolean; talk
         ))}
       </nav>
 
-      <ChapterLink
-        to="contact"
-        className={cn(
-          btn.base,
-          btn.small,
-          dark ? 'bg-white text-tcl-navy hover:bg-tcl-mist' : btn.primary,
-          'mob:hidden',
-        )}
-      >
-        {site.navCta}
-      </ChapterLink>
-
-      <div className="hidden gap-1 mob:flex">
+      <div className="flex items-center gap-2 mob:gap-1">
+        <SiteSearch onDark={dark} />
+        <ThemeToggle dark={themeDark} onDark={dark} onToggle={toggleTheme} />
+        <ChapterLink
+          to="contact"
+          className={cn(
+            btn.base,
+            btn.small,
+            'ml-2',
+            dark ? 'bg-white text-tcl-navy hover:bg-tcl-mist' : btn.primary,
+            'mob:hidden',
+          )}
+        >
+          {site.navCta}
+        </ChapterLink>
         <button
           type="button"
           aria-label={site.talk.title}
           aria-controls="talk-panel"
           aria-expanded={talkOpen}
           onClick={(e) => toggleTalk(e.currentTarget)}
-          className="flex size-11 items-center justify-center rounded-lg"
+          className="hidden size-11 items-center justify-center rounded-lg mob:flex"
         >
           <ChatIcon size={22} />
         </button>
@@ -80,7 +98,7 @@ export function TopNav({ ci, dark, talkOpen }: { ci: number; dark: boolean; talk
           aria-label="Open menu"
           aria-haspopup="dialog"
           onClick={(e) => openMenu(e.currentTarget)}
-          className="flex size-11 items-center justify-center rounded-lg"
+          className="hidden size-11 items-center justify-center rounded-lg mob:flex"
         >
           <MenuIcon />
         </button>

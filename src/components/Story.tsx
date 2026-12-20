@@ -1,6 +1,8 @@
 'use client';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { CHAPTER_IDS } from '@/content';
+import { applyTheme, currentTheme, storeTheme, storedTheme, switchTheme, type Theme } from '@/lib/theme';
 import { TIMINGS, TOTAL, VH_PER_SECOND, anchorTime } from '@/story/config';
 import type { Engine } from '@/story/engine';
 import type { Chrome } from '@/story/timeline';
@@ -57,7 +59,8 @@ export function Story() {
   const [talkOpen, setTalkOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
-  const [loadDark, setLoadDark] = useState(false);
+  // The real theme is on <html> from the head script; synced after hydration.
+  const [themeDark, setThemeDark] = useState(false);
 
   // --- Story engine (GSAP + ScrollTrigger + Lenis), loaded after hydration ------
   useEffect(() => {
@@ -78,15 +81,33 @@ export function Story() {
     };
   }, []);
 
-  // --- Load the dark mark layers once the page is idle (or a dark chapter shows) ---
+  // --- Theme: sync with the head script's choice, and follow the system setting
+  // until the visitor picks one with the toggle ---------------------------------
   useEffect(() => {
-    if (loadDark) return;
-    if (chrome.dark) return setLoadDark(true);
-    const later = () => setLoadDark(true);
+    setThemeDark(currentTheme() === 'dark');
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    const onSystem = () => {
+      if (storedTheme()) return;
+      const next: Theme = mq.matches ? 'dark' : 'light';
+      applyTheme(next);
+      setThemeDark(next === 'dark');
+      engine.current?.setThemeDark(next === 'dark');
+    };
+    mq.addEventListener('change', onSystem);
+    return () => mq.removeEventListener('change', onSystem);
+  }, []);
+
+  // --- Fetch the dark mark layers once the page is idle (or a dark chapter shows):
+  // html.dark-ready switches on their CSS backgrounds --------------------------
+  useEffect(() => {
+    const root = document.documentElement;
+    if (root.classList.contains('dark-ready')) return;
+    const ready = () => root.classList.add('dark-ready');
+    if (chrome.dark) return ready();
     const hasIdle = typeof window.requestIdleCallback === 'function';
     let id: number | undefined;
     const schedule = () => {
-      id = hasIdle ? window.requestIdleCallback(later, { timeout: 4000 }) : window.setTimeout(later, 2000);
+      id = hasIdle ? window.requestIdleCallback(ready, { timeout: 4000 }) : window.setTimeout(ready, 2000);
     };
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });
@@ -96,7 +117,7 @@ export function Story() {
       if (hasIdle) window.cancelIdleCallback(id);
       else window.clearTimeout(id);
     };
-  }, [chrome.dark, loadDark]);
+  }, [chrome.dark]);
 
   // --- Overlays -----------------------------------------------------------------
   const restoreFocus = () => {
@@ -145,6 +166,18 @@ export function Story() {
         engine.current?.lockScroll(true);
         setEnquiryOpen(true);
       },
+      toggleTheme: (from) => {
+        const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
+        storeTheme(next);
+        // Everything must be in the DOM before the view transition snapshots it.
+        switchTheme(from ?? null, () =>
+          flushSync(() => {
+            applyTheme(next);
+            setThemeDark(next === 'dark');
+            engine.current?.setThemeDark(next === 'dark');
+          }),
+        );
+      },
     }),
     [],
   );
@@ -184,9 +217,9 @@ export function Story() {
               className="stage absolute left-0 top-0 h-[810px] w-[1440px] overflow-hidden mob:h-[844px] mob:w-[390px]"
             >
               {/* Nav first in the DOM so keyboard focus starts there; z-index keeps it on top. */}
-              <TopNav ci={ci} dark={dark} talkOpen={talkOpen} />
+              <TopNav ci={ci} dark={dark} talkOpen={talkOpen} themeDark={themeDark} />
               <Scenes />
-              <Mark loadDark={loadDark} />
+              <Mark />
               <Footer ci={ci} dark={dark} />
             </div>
           </div>
