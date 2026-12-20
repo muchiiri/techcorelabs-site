@@ -1,0 +1,349 @@
+{
+  "company": "TechCoreLabs Inc.",
+  "tagline": "Engineering technology. Empowering business.",
+  "contact": {
+    "email": "connect@techcorelabs.com",
+    "website": "https://www.techcorelabs.space"
+  },
+  "site": {
+    "url": "https://www.techcorelabs.space",
+    "title": "TechCoreLabs Inc. — Engineering technology. Empowering business.",
+    "description": "TechCoreLabs Inc. is a multidisciplinary technology company: technology consulting, digital engineering, data & intelligence, AI & automation, and cloud & infrastructure — from the first conversation to the system you run every day.",
+    "nav": [
+      { "label": "About", "chapter": "who-we-are" },
+      { "label": "Services", "chapter": "digital-engineering" },
+      { "label": "Approach", "chapter": "approach" },
+      { "label": "Industries", "chapter": "industries" },
+      { "label": "Contact", "chapter": "contact" }
+    ],
+    "navCta": "Start a project",
+    "footer": { "previous": "Previous", "next": "Next" },
+    "talk": {
+      "title": "Talk to us",
+      "line": "Have a project in mind? Tell us about your business challenge.",
+      "emailLabel": "Email",
+      "websiteLabel": "Website",
+      "copy": "Copy",
+      "copied": "Copied",
+      "cta": "Start a project"
+    },
+    "enquiry": {
+      "title": "Start a project",
+      "line": "Tell us a little about your business and what you want to achieve. We’ll reply by email.",
+      "fields": {
+        "name": "Your name",
+        "email": "Email",
+        "company": "Company (optional)",
+        "interest": "What can we help with?",
+        "message": "Your business challenge"
+      },
+      "interests": [
+        "Not sure yet",
+        "Technology consulting",
+        "Digital engineering",
+        "Data & intelligence",
+        "AI & automation",
+        "Cloud & infrastructure"
+      ],
+      "submit": "Send enquiry",
+      "sending": "Sending…",
+      "success": "Thank you — your enquiry has been sent. We’ll get back to you by email.",
+      "error": "Sorry, your enquiry could not be sent. Please email us directly at",
+      "limited": "We’ve received several enquiries from you in a short time. Please try again later, or email us directly at",
+      "alternative": "Prefer email? Write to"
+    }
+  },
+  "chapters": [
+    {
+      "id": "overview",
+      "eyebrow": "01 / Overview",
+      "h1": "Engineering technology. Empowering business.",
+      "lead": "Software, data, AI and cloud — one multidisciplinary partner, from the first conversation to the system you run every day.",
+      "ctas": [
+        "Start a project",
+        "Explore services"
+      ],
+      "chips": [
+        "Technology Consulting",
+        "Digital Engineering",
+        "Data Intelligence",
+        "Artificial Intelligence",
+        "Cloud Infrastructure"
+      ]
+    },
+    {
+      "id": "who-we-are",
+      "eyebrow": "02 / Who we are",
+      "h1": "Four disciplines. One core.",
+      "lead": "We bridge the gap between business challenges and technological possibilities — from first consultation to deployment and beyond.",
+      "card": {
+        "title": "Our service divisions",
+        "rows": [
+          "Digital Engineering",
+          "Data & Intelligence",
+          "AI & Automation",
+          "Cloud & Infrastructure"
+        ]
+      },
+      "symbolMapping": {
+        "red inner arc": "Digital Engineering — Websites, software and apps",
+        "upper sphere (core)": "AI & Automation — Intelligent, practical automation",
+        "lower sphere": "Data & Intelligence — Data into actionable insight",
+        "outer navy arc": "Cloud & Infrastructure — Secure, scalable foundations"
+      }
+    },
+    {
+      "id": "consulting",
+      "eyebrow": "03 / Consulting",
+      "h1": "Strategy first. Then technology.",
+      "lead": "We start with your business environment, systems and goals — then recommend the right technology and a practical plan to implement it.",
+      "diagramNodes": [
+        "Strategy & advisory",
+        "Requirements analysis",
+        "Solution architecture",
+        "Implementation planning"
+      ],
+      "card": {
+        "title": "Technology consulting",
+        "rows": [
+          "Technology strategy & advisory",
+          "Digital transformation planning",
+          "Software architecture & solution design",
+          "Systems integration strategy",
+          "Digital readiness assessments"
+        ]
+      }
+    },
+    {
+      "id": "digital-engineering",
+      "eyebrow": "04 / Division 01 · Digital Engineering",
+      "h1": "Built to drive growth.",
+      "lead": "Websites, business software and apps that improve customer experience and streamline operations — including scroll-driven and 3D experiences like this one.",
+      "chips": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Python",
+        "Three.js",
+        "GSAP"
+      ],
+      "card": {
+        "title": "Digital engineering",
+        "rows": [
+          "Website design & development",
+          "Custom software development",
+          "Web & mobile applications",
+          "UI/UX, scroll & 3D experiences",
+          "Systems integration & APIs"
+        ]
+      }
+    },
+    {
+      "id": "data-intelligence",
+      "eyebrow": "05 / Division 02 · Data & Intelligence",
+      "h1": "Turn data into decisions.",
+      "lead": "Analytics, dashboards and predictive models that show what is happening in your business, why, and where to improve.",
+      "chips": [
+        "Python",
+        "Power BI",
+        "SQL",
+        "Pandas",
+        "NumPy",
+        "Excel"
+      ],
+      "card": {
+        "title": "Data & intelligence",
+        "rows": [
+          "Data analytics",
+          "BI dashboards & reporting",
+          "Data science & predictive analytics",
+          "Data engineering & management",
+          "Decision support"
+        ]
+      },
+      "note": "The dashboard is illustrative and shows no real figures."
+    },
+    {
+      "id": "ai-automation",
+      "eyebrow": "06 / Division 03 · AI & Automation",
+      "h1": "Smarter operations with AI.",
+      "lead": "Practical AI that removes repetitive work and complements human expertise — with safeguards, privacy and human oversight built in.",
+      "chips": [
+        "Large language models",
+        "RAG",
+        "NLP",
+        "Python automation",
+        "AI APIs"
+      ],
+      "card": {
+        "title": "AI & automation",
+        "rows": [
+          "AI consulting & strategy",
+          "Generative AI & custom chatbots",
+          "Business process automation",
+          "Intelligent document processing",
+          "AI model integration & evaluation"
+        ]
+      },
+      "exampleChat": [
+        "Summarise this week's supplier invoices and flag anything unusual.",
+        "Done. I've drafted the summary and flagged two invoices for review."
+      ],
+      "flow": [
+        "Documents in",
+        "AI extracts & checks",
+        "Report out"
+      ]
+    },
+    {
+      "id": "cloud-infrastructure",
+      "eyebrow": "07 / Division 04 · Cloud & Infrastructure",
+      "h1": "Reliable digital foundations.",
+      "lead": "Secure, scalable environments for your websites, applications, email and data — set up for performance, continuity and cost-effectiveness.",
+      "rack": [
+        "Web & app hosting",
+        "Databases",
+        "Business email",
+        "DNS & SSL/TLS"
+      ],
+      "chips": [
+        "Linux",
+        "VPS",
+        "cPanel",
+        "CyberPanel",
+        "OpenLiteSpeed",
+        "Git"
+      ],
+      "card": {
+        "title": "Cloud & infrastructure",
+        "rows": [
+          "Cloud & server infrastructure",
+          "Website & application hosting",
+          "Professional business email",
+          "Domain management & security"
+        ]
+      }
+    },
+    {
+      "id": "approach",
+      "eyebrow": "08 / Our approach",
+      "h1": "Challenge in. Solution out.",
+      "lead": "A structured, collaborative six-stage process — from understanding your business to supporting the solution long after launch.",
+      "stages": [
+        {
+          "name": "Discover",
+          "text": "We learn your objectives, challenges, existing systems and requirements, and agree the scope and expected outcomes."
+        },
+        {
+          "name": "Design",
+          "text": "We turn requirements into architectures, specifications, prototypes and an implementation plan."
+        },
+        {
+          "name": "Develop",
+          "text": "We build your solution with the right technologies, established practices and regular feedback from you."
+        },
+        {
+          "name": "Test & validate",
+          "text": "We check functionality, usability, compatibility, performance and security — and validate models and AI outputs."
+        },
+        {
+          "name": "Deploy",
+          "text": "We configure infrastructure, integrate systems and move the solution into everyday use."
+        },
+        {
+          "name": "Support & optimize",
+          "text": "We maintain, monitor and keep improving the solution as your needs evolve."
+        }
+      ]
+    },
+    {
+      "id": "industries",
+      "eyebrow": "09 / Industries",
+      "h1": "Built for your industry.",
+      "lead": "Our approach is industry-independent: the same disciplines, adapted to how your sector really works.",
+      "industries": [
+        {
+          "name": "Financial services & FinTech",
+          "text": "Data analytics, risk modelling, digital financial platforms and process automation."
+        },
+        {
+          "name": "Logistics & supply chain",
+          "text": "Corporate websites, logistics applications, operational analytics and demand forecasting."
+        },
+        {
+          "name": "Retail & e-commerce",
+          "text": "Online stores, customer analytics, inventory solutions and payment integrations."
+        },
+        {
+          "name": "Education & training",
+          "text": "Learning management systems, student portals, mobile apps and learning analytics."
+        },
+        {
+          "name": "Professional services",
+          "text": "Corporate websites, business applications and intelligent document processing."
+        },
+        {
+          "name": "Real estate & property",
+          "text": "Property platforms, digital listings, customer portals and financial reporting."
+        },
+        {
+          "name": "Manufacturing & industry",
+          "text": "Production analytics, capacity planning and operational dashboards."
+        },
+        {
+          "name": "Healthcare & wellness",
+          "text": "Digital service platforms, appointment management and reporting, within privacy rules."
+        },
+        {
+          "name": "Startups & SMEs",
+          "text": "Digital products, websites, business applications, cloud and technology advice."
+        },
+        {
+          "name": "NGOs & development",
+          "text": "Data collection, monitoring and evaluation dashboards and reporting platforms."
+        }
+      ]
+    },
+    {
+      "id": "values",
+      "eyebrow": "10 / Our values",
+      "h1": "What we stand for.",
+      "values": [
+        {
+          "name": "Innovation",
+          "text": "Emerging technologies, creative thinking and continuous improvement."
+        },
+        {
+          "name": "Excellence",
+          "text": "High standards of quality, performance and professionalism at every stage."
+        },
+        {
+          "name": "Integrity",
+          "text": "Transparency, accountability and responsible technology development."
+        },
+        {
+          "name": "Client centricity",
+          "text": "Your objectives at the centre of every solution."
+        },
+        {
+          "name": "Reliability",
+          "text": "Security, stability, maintainability and long-term performance."
+        },
+        {
+          "name": "Continuous learning",
+          "text": "Always expanding our knowledge and capabilities."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "eyebrow": "11 / Contact",
+      "h1": "Let’s build the future of your business, together.",
+      "ctas": [
+        "Start a project",
+        "techcorelabs.space"
+      ]
+    }
+  ]
+}

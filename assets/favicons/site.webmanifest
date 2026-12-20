@@ -1,0 +1,25 @@
+{
+  "name": "TechCoreLabs Inc.",
+  "short_name": "TechCoreLabs",
+  "icons": [
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#0F2251",
+  "background_color": "#F6F7FA",
+  "display": "standalone"
+}

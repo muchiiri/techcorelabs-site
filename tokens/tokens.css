@@ -1,0 +1,24 @@
+:root{
+  --tcl-navy: #0F2251;
+  --tcl-red: #CE3824;
+  --tcl-mist: #CACEDC;
+  --tcl-ink: #0F2251;
+  --tcl-muted: #4A5573;
+  --tcl-ground: #F6F7FA;
+  --tcl-cloud: #ECEEF4;
+  --tcl-card: #FFFFFF;
+  --tcl-line: #E1E6EB;
+  --tcl-dark-surface: #1A2E63;
+  --tcl-dark-border: #2C4180;
+  --tcl-dark-text-muted: #C3C9DC;
+  --tcl-reversed-mist: #384870;
+  --tcl-status-green: #4ADE80;
+  --tcl-font-display: 'Outfit', Inter, sans-serif;
+  --tcl-font-body: 'Inter', system-ui, sans-serif;
+  --tcl-radius-card: 16px;
+  --tcl-radius-pill: 999px;
+  --tcl-shadow-card: 0 12px 32px rgba(11,27,43,.08);
+  --tcl-shadow-float: 0 20px 50px rgba(11,27,43,.12);
+  --tcl-ease-out: cubic-bezier(0.33,1,0.68,1);
+  --tcl-ease-in-out: cubic-bezier(0.65,0,0.35,1);
+}

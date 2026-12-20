@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+@import '../../tokens/tokens.css';
+@import 'lenis/dist/lenis.css';
+
+@config '../../tailwind.config.js';
+
+/* The prototype and design references are not part of the app. */
+@source not '../../prototype';
+@source not '../../design';
+
+/*
+ * Mobile composition: width < 700 px or aspect ratio < 0.8.
+ * Keep in sync with MOBILE_QUERY in src/story/config.ts and the head script.
+ * Base classes describe the desktop stage (1440×810); `mob:` overrides them
+ * for the mobile stage (390×844).
+ */
+@custom-variant mob {
+  @media (max-width: 699.98px), (max-aspect-ratio: 4/5) {
+    @slot;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: var(--tcl-ground);
+  }
+  body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    color: var(--tcl-ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Visible focus: 3 px red ring, 2 px offset. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--tcl-red);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /*
+   * The stage is laid out in design pixels and scaled to fit the viewport.
+   * --ss / --sx / --sy are set by the inline head script before first paint.
+   */
+  .stage {
+    transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(var(--ss, 1));
+    transform-origin: 0 0;
+  }
+
+  .display {
+    font-family: var(--font-outfit), Inter, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  /* Scenes after the first stay hidden until the timeline reveals them. */
+  [data-scene]:not([data-i='0']) {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  /* Mark layers all rotate around the same origin in the 1024 canvas. */
+  [data-layer] {
+    transform-origin: 60.9% 45.7%;
+    will-change: transform, opacity;
+  }
+  /* Rest state after the intro: the sphere has closed and glows softly. */
+  [data-mark] {
+    filter: drop-shadow(0 0 14px rgb(206 56 36 / 0.45));
+    will-change: transform;
+  }
+
+  dialog::backdrop {
+    background: rgb(15 34 81 / 0.45);
+  }
+}
+
+/*
+ * The intro (0–1.8 s) plays in CSS from first paint, so the first screen is
+ * never blank, even before any JavaScript runs. The story engine reads how far it
+ * has got, renders the same frame, then adds .story-live and takes over.
+ * Timings mirror src/story/timeline.ts (arcs swing in, sphere halves close).
+ */
+html:not(.story-live) [data-layer='outer'] {
+  animation: tcl-intro-outer 1.2s var(--tcl-ease-out) 0.1s both;
+}
+html:not(.story-live) [data-layer='arc'] {
+  animation: tcl-intro-arc 1.2s var(--tcl-ease-out) 0.3s both;
+}
+html:not(.story-live) [data-layer='upper'] {
+  animation: tcl-intro-upper 1.1s var(--tcl-ease-out) 0.5s both;
+}
+html:not(.story-live) [data-layer='lower'] {
+  animation: tcl-intro-lower 1.1s var(--tcl-ease-out) 0.5s both;
+}
+html:not(.story-live) [data-mark] {
+  animation: tcl-intro-glow 1.1s var(--tcl-ease-out) 0.5s both;
+}
+html:not(.story-live) [data-i='0'] [data-a~='copy'] {
+  animation: tcl-intro-hero 0.6s var(--tcl-ease-out) both;
+}
+html:not(.story-live) [data-i='0'] [data-a~='fadein'] {
+  animation: tcl-intro-rise 0.5s var(--tcl-ease-out) 0.7s both;
+}
+@keyframes tcl-intro-outer {
+  from {
+    opacity: 0;
+    transform: rotate(-140deg);
+  }
+}
+@keyframes tcl-intro-arc {
+  from {
+    opacity: 0;
+    transform: rotate(140deg);
+  }
+}
+@keyframes tcl-intro-upper {
+  from {
+    opacity: 0;
+    transform: translate(14%, -12%);
+  }
+}
+@keyframes tcl-intro-lower {
+  from {
+    opacity: 0;
+    transform: translate(-12%, 12%);
+  }
+}
+@keyframes tcl-intro-glow {
+  from {
+    filter: drop-shadow(0 0 0 rgb(206 56 36 / 0));
+  }
+}
+@keyframes tcl-intro-hero {
+  from {
+    opacity: 0.58;
+    transform: translateX(17px);
+    filter: blur(3.4px);
+  }
+}
+@keyframes tcl-intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Floating controls sit just above the (scaled) footer; the mobile panel drops from the top bar. */
+@utility above-footer {
+  bottom: calc(56px * var(--ss, 1) + var(--sy, 0px) + 14px);
+}
+@utility above-fab {
+  bottom: calc(56px * var(--ss, 1) + var(--sy, 0px) + 122px);
+}
+@utility below-topbar {
+  top: calc(70px * var(--ss, 1) + var(--sy, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
