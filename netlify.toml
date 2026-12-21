@@ -63,9 +63,9 @@
 # ---------------------------------------------------------------------------
 
 # Send the default Netlify subdomain to the canonical domain once it is live.
-# Uncomment after www.techcorelabs.space is attached to the site.
+# Uncomment after techcorelabs.com is attached to the site.
 # [[redirects]]
 #   from = "https://YOUR-SITE.netlify.app/*"
-#   to = "https://www.techcorelabs.space/:splat"
+#   to = "https://techcorelabs.com/:splat"
 #   status = 301
 #   force = true

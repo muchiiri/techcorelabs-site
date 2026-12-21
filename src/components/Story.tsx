@@ -2,7 +2,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { CHAPTER_IDS } from '@/content';
-import { applyTheme, currentTheme, storeTheme, storedTheme, switchTheme, type Theme } from '@/lib/theme';
+import { applyTheme, currentTheme, storeTheme, switchTheme, type Theme } from '@/lib/theme';
 import { TIMINGS, TOTAL, VH_PER_SECOND, anchorTime } from '@/story/config';
 import type { Engine } from '@/story/engine';
 import type { Chrome } from '@/story/timeline';
@@ -81,20 +81,9 @@ export function Story() {
     };
   }, []);
 
-  // --- Theme: sync with the head script's choice, and follow the system setting
-  // until the visitor picks one with the toggle ---------------------------------
+  // --- Theme: sync with the head script's choice (light unless the visitor chose dark)
   useEffect(() => {
     setThemeDark(currentTheme() === 'dark');
-    const mq = matchMedia('(prefers-color-scheme: dark)');
-    const onSystem = () => {
-      if (storedTheme()) return;
-      const next: Theme = mq.matches ? 'dark' : 'light';
-      applyTheme(next);
-      setThemeDark(next === 'dark');
-      engine.current?.setThemeDark(next === 'dark');
-    };
-    mq.addEventListener('change', onSystem);
-    return () => mq.removeEventListener('change', onSystem);
   }, []);
 
   // --- Fetch the dark mark layers once the page is idle (or a dark chapter shows):

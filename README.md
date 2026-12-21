@@ -24,7 +24,7 @@ All build settings are in `netlify.toml`: build command `npm run build`, publish
 
 1. Push this folder to a Git repository and choose **Add new site → Import an existing project** in Netlify. You can also deploy from the CLI with `npx netlify deploy --build --prod`.
 2. Add the contact form settings under **Site configuration → Environment variables**, with the **Functions** scope: every variable in `.env.example`, with the real values from your local `.env`. You can also import them all at once with `npx netlify env:import .env`. Redeploy afterwards.
-3. Attach the domain `www.techcorelabs.space`. After that, optionally uncomment the redirect in `netlify.toml` so the `*.netlify.app` address sends visitors to the real domain.
+3. Attach the domain `techcorelabs.com` (Netlify also adds `www.techcorelabs.com` and redirects it to the main domain). After that, optionally uncomment the redirect in `netlify.toml` so the `*.netlify.app` address sends visitors to the real domain.
 
 `.env` holds the SMTP password and is git-ignored. Never commit it, and never put its values in `netlify.toml`.
 
@@ -63,7 +63,7 @@ Submissions sent this way deliver real email to `MAIL_TO`.
 
 ### Analytics (optional)
 
-To enable privacy-friendly analytics with [Plausible](https://plausible.io), set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN=www.techcorelabs.space` in Netlify's environment variables and redeploy. If it isn't set, no analytics script is loaded. Netlify's own server-side analytics need no code at all.
+To enable privacy-friendly analytics with [Plausible](https://plausible.io), set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN=techcorelabs.com` in Netlify's environment variables and redeploy. If it isn't set, no analytics script is loaded. Netlify's own server-side analytics need no code at all.
 
 ## How it works
 
@@ -90,7 +90,7 @@ The page is one pinned, full-viewport **stage** inside a tall scroll track. Scro
 
 **The intro.** The intro runs as CSS keyframes from first paint (`globals.css`), so the first screen animates even before JavaScript loads. The engine is loaded with a dynamic import after hydration. It reads how far the CSS intro has got, renders that same frame, and takes over.
 
-**Light and dark themes.** The theme is a `dark` class on `<html>`, set before first paint from the visitor's saved choice, or else their system setting.
+**Light and dark themes.** The theme is a `dark` class on `<html>`, set before first paint from the visitor's saved choice. The light theme is the default; dark mode is only used after a visitor switches to it.
 - **Colours:** light-chapter colours are CSS variables (`--c-*` in `globals.css`), used through `ui-*` Tailwind colours such as `bg-ui-surface` and `text-ui-ink`. Use these, not hex values, so new UI follows the theme. The two navy chapters (AI & Automation, Values) look the same in both themes.
 - **The ink switch:** the toggle uses the View Transitions API. The new theme is revealed through an ink-blot mask that grows from the button. Browsers without View Transitions, and visitors with reduced motion, switch instantly.
 - **Theme images:** in the dark theme, the mark uses its `dark-*` layers on every chapter, and the closing wordmark uses its reversed version.

@@ -1,6 +1,7 @@
 /**
  * Light / dark theme. The theme is a class on <html> (`dark`), set before first
- * paint by the head script in layout.tsx from localStorage or the system setting.
+ * paint by the head script in layout.tsx from localStorage. Light is the default:
+ * the dark theme is only used once a visitor has chosen it with the toggle.
  * Switching reveals the new theme through an ink blot that spreads from the toggle.
  */
 export type Theme = 'light' | 'dark';
@@ -8,7 +9,7 @@ export type Theme = 'light' | 'dark';
 export const THEME_KEY = 'tcl-theme';
 
 /** Inline head script: applies the saved (or system) theme before first paint. */
-export const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')d.classList.add('dark');d.style.colorScheme=t})();`;
+export const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(t!=='dark')t='light';if(t==='dark')d.classList.add('dark');d.style.colorScheme=t})();`;
 
 export const currentTheme = (): Theme =>
   document.documentElement.classList.contains('dark') ? 'dark' : 'light';
@@ -24,15 +25,6 @@ export function storeTheme(theme: Theme) {
     localStorage.setItem(THEME_KEY, theme);
   } catch {
     /* private mode: the choice just isn't remembered */
-  }
-}
-
-export function storedTheme(): Theme | null {
-  try {
-    const t = localStorage.getItem(THEME_KEY);
-    return t === 'light' || t === 'dark' ? t : null;
-  } catch {
-    return null;
   }
 }
 
